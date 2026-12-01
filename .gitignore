@@ -5,6 +5,7 @@ app-android/.kotlin/
 app-android/.tooling/
 app-android/local.properties
 .idea/
+.preview/
 *.iml
 
 # Berkas keluaran yang dibagikan lewat Releases, bukan commit
