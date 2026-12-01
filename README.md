@@ -16,10 +16,25 @@ Aplikasi Android native untuk menilai apakah sebuah buah masih **segar** atau su
 - Keluaran satu nilai sigmoid: probabilitas kelas **tidak segar**. Nilai di bawah 0,5 berarti segar.
 - Model diekspor ke TFLite dengan kuantisasi float16 sehingga berkasnya sekitar 9,6 MB.
 
+### Kenapa ada `.keras` dan `.tflite`
+
+Model asli hasil pelatihan dari notebook Colab disimpan sebagai `model_kesegaran_buah.keras` (sekitar 58 MB) di folder unduhan. Itu format native Keras dan hanya bisa dibuka lewat Python, jadi tidak dipakai langsung oleh aplikasi Android.
+
+Android menjalankan model lewat runtime TensorFlow Lite, yang hanya membaca `.tflite`. Karena itu model diekspor memakai `convert_tflite.py`:
+
+```bash
+python convert_tflite.py \
+  --keras ~/Downloads/model_kesegaran_buah.keras \
+  --output app-android/app/src/main/assets/model.tflite
+```
+
+Jalankan dengan Python yang sudah terpasang TensorFlow 2.x. Skrip memakai kuantisasi float16: ukuran turun dari sekitar 58 MB menjadi 9,6 MB, sedangkan arsitektur dan keluarannya tetap sama (masukan 150 x 150 x 3, keluaran satu nilai sigmoid). Berkas `.keras` tidak di-commit ke repo karena ukurannya besar; yang dipakai aplikasi adalah hasil ekspornya.
+
 ## Struktur
 
 ```
 klasifikasi_buah/
+├── convert_tflite.py            # ekspor model .keras ke .tflite
 └── app-android/
     ├── app/src/main/
     │   ├── java/com/kelompok1/kesegaranbuah/

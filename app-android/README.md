@@ -13,7 +13,7 @@ Modul Android dari tugas klasifikasi kesegaran buah. Aplikasi memakai model CNN 
 
 Dua berkas di `app/src/main/assets/`:
 
-- `model.tflite`: hasil ekspor dari Colab (float16).
+- `model.tflite`: hasil ekspor `model_kesegaran_buah.keras` memakai `convert_tflite.py` (float16).
 - `labels.txt`: daftar label, satu per baris:
 
 ```

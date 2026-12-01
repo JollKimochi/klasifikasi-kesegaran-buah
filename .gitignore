@@ -13,5 +13,9 @@ app-android/local.properties
 *.keystore
 *.jks
 
+# Sisa menjalankan skrip Python
+__pycache__/
+*.pyc
+
 # Konfigurasi lokal mesin
 opencode.json
